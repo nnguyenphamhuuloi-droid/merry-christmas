@@ -1,0 +1,1068 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Merry Christmas 🎄</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700;800&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+    font-family: 'Quicksand', sans-serif;
+    color: white;
+    background: linear-gradient(145deg, #071b38, #17466b, #8bbbd0);
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(circle at 50% 45%, #bceeff25, transparent 45%);
+    pointer-events: none;
+}
+
+.lights {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-around;
+    padding: 15px 10px;
+    z-index: 3;
+}
+
+.bulb {
+    width: 13px;
+    height: 19px;
+    border-radius: 50%;
+    background: #fff2a6;
+    box-shadow: 0 0 15px #fff2a6;
+    animation: glow 1.5s infinite alternate;
+}
+
+.bulb:nth-child(2n) {
+    background: #ff8b9d;
+    box-shadow: 0 0 15px #ff8b9d;
+}
+
+.bulb:nth-child(3n) {
+    background: #a5f3ff;
+    box-shadow: 0 0 15px #a5f3ff;
+}
+
+@keyframes glow {
+    from { opacity: .4; }
+    to { opacity: 1; }
+}
+
+/* TUYẾT */
+
+.snow {
+    position: fixed;
+    top: -20px;
+    color: white;
+    pointer-events: none;
+    z-index: 5;
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) translateX(40px) rotate(360deg);
+    }
+}
+
+/* TRANG CHÍNH */
+
+.container {
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 25px;
+    position: relative;
+    z-index: 2;
+}
+
+.character {
+    margin-bottom: 35px;
+    animation: float 3s ease-in-out infinite;
+}
+
+.face {
+    width: 125px;
+    height: 125px;
+    background: white;
+    border: 5px solid #172b3b;
+    border-radius: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 27px;
+    position: relative;
+    box-shadow: 0 10px 30px #0003;
+}
+
+.eye {
+    width: 16px;
+    height: 24px;
+    background: #172b3b;
+    border-radius: 3px;
+    animation: blink 4s infinite;
+}
+
+.mouth {
+    position: absolute;
+    bottom: 24px;
+    width: 22px;
+    height: 10px;
+    border-bottom: 4px solid #172b3b;
+    border-radius: 50%;
+}
+
+.hat {
+    position: absolute;
+    top: -48px;
+    left: 30px;
+    font-size: 58px;
+    transform: rotate(-15deg);
+    z-index: 2;
+}
+
+@keyframes blink {
+    0%, 44%, 49%, 100% { transform: scaleY(1); }
+    46%, 47% { transform: scaleY(.1); }
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+}
+
+#message {
+    font-size: clamp(23px, 4vw, 35px);
+    font-weight: 800;
+    max-width: 750px;
+    line-height: 1.5;
+    text-shadow: 0 0 20px #a9eaff;
+    min-height: 100px;
+    opacity: 0;
+    transition: opacity .8s;
+}
+
+#sub {
+    margin-top: 15px;
+    font-size: clamp(15px, 2vw, 19px);
+    color: #d9f3ff;
+    max-width: 600px;
+    line-height: 1.7;
+    opacity: 0;
+    transition: opacity .8s;
+}
+
+#signature {
+    margin-top: 35px;
+    color: #ffe5a6;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    opacity: 0;
+    transition: opacity 2s;
+}
+
+.decoration {
+    position: fixed;
+    bottom: 15px;
+    font-size: 65px;
+    animation: float 3s infinite;
+}
+
+.tree { left: 25px; }
+.gift { right: 30px; animation-delay: .5s; }
+
+.moon {
+    position: fixed;
+    top: 65px;
+    right: 10%;
+    font-size: 65px;
+    filter: drop-shadow(0 0 20px #fff7b0);
+}
+
+.heart {
+    position: fixed;
+    font-size: 22px;
+    animation: heartFloat 5s linear infinite;
+    pointer-events: none;
+}
+
+@keyframes heartFloat {
+    0% { transform: translateY(0) scale(.5); opacity: 0; }
+    20% { opacity: .8; }
+    100% { transform: translateY(-250px) scale(1.3); opacity: 0; }
+}
+
+/* MÀN HÌNH PHÁ BĂNG */
+
+#intro {
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background: linear-gradient(145deg, #071b38, #17466b, #8bbbd0);
+    transition: opacity 1s, visibility 1s;
+}
+
+#intro.hide {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.intro-title {
+    font-size: 25px;
+    font-weight: 800;
+    margin-bottom: 12px;
+    color: #e9faff;
+}
+
+.intro-sub {
+    font-size: 15px;
+    color: #c9eaff;
+    margin-bottom: 35px;
+}
+
+#ice {
+    width: 190px;
+    height: 210px;
+    border: 2px solid #d9f8ff;
+    border-radius: 25px;
+    background:
+        linear-gradient(135deg, #ffffffa0, #8bdcff70, #c7f5ff90);
+    box-shadow:
+        inset 0 0 35px #ffffff90,
+        0 0 35px #8be4ff80;
+    backdrop-filter: blur(8px);
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    transition: .2s;
+}
+
+#ice:active {
+    transform: scale(.94);
+}
+
+.ice-symbol {
+    font-size: 85px;
+    display: block;
+    margin-top: 45px;
+    filter: drop-shadow(0 0 10px white);
+    transition: .2s;
+}
+
+.ice-text {
+    font-size: 13px;
+    color: #16486b;
+    font-weight: 800;
+    margin-top: 12px;
+}
+
+#ice.crack1 { transform: rotate(-2deg); }
+#ice.crack2 { transform: rotate(2deg) scale(.98); }
+#ice.crack3 { transform: rotate(-3deg) scale(.96); }
+#ice.crack4 { transform: rotate(3deg) scale(.93); }
+
+#ice.crack1::after,
+#ice.crack2::after,
+#ice.crack3::after,
+#ice.crack4::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+    pointer-events: none;
+}
+
+#ice.crack1::after {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 190 210'%3E%3Cpath d='M95 0 L85 65 L110 90 L80 130 L95 210' fill='none' stroke='white' stroke-width='3'/%3E%3C/svg%3E");
+}
+
+#ice.crack2::after,
+#ice.crack3::after,
+#ice.crack4::after {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 190 210'%3E%3Cpath d='M95 0 L85 65 L110 90 L80 130 L95 210 M85 65 L35 35 M110 90 L160 60 M80 130 L30 170 M110 90 L145 145' fill='none' stroke='white' stroke-width='3'/%3E%3C/svg%3E");
+}
+
+#counter {
+    margin-top: 30px;
+    color: #e5f8ff;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+#hint {
+    margin-top: 12px;
+    color: #c6eaff;
+    font-size: 13px;
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-7px); }
+    75% { transform: translateX(7px); }
+}
+
+.shake {
+    animation: shake .2s;
+}
+
+@keyframes shatter {
+    to {
+        transform: scale(1.7) rotate(15deg);
+        opacity: 0;
+        filter: blur(10px);
+    }
+}
+
+#ice.broken {
+    animation: shatter .65s forwards;
+    pointer-events: none;
+}
+
+@media(max-width: 600px) {
+    .face {
+        width: 110px;
+        height: 110px;
+    }
+
+    .decoration { font-size: 45px; }
+    .moon { font-size: 45px; }
+    #message { min-height: 120px; }
+}
+
+
+/* HIỆU ỨNG NÂNG CẤP */
+.snow {
+    opacity: var(--flake-opacity, .65);
+    will-change: transform;
+    animation: snowfall var(--flake-duration, 12s) linear var(--flake-delay, 0s) infinite;
+    filter: blur(var(--flake-blur, 0px));
+}
+
+@keyframes snowfall {
+    0% {
+        transform: translate3d(0, -6vh, 0) rotate(0deg);
+    }
+    100% {
+        transform: translate3d(var(--flake-drift, 35px), 112vh, 0) rotate(var(--flake-spin, 240deg));
+    }
+}
+
+#ice {
+    appearance: none;
+    -webkit-appearance: none;
+    color: inherit;
+    isolation: isolate;
+    border-color: #e7fbff;
+    box-shadow:
+        inset 0 0 22px #ffffffa8,
+        inset 8px 8px 20px #ffffff4d,
+        0 0 28px #8be4ff80,
+        0 12px 30px #001b3580;
+    transition: transform .18s ease, box-shadow .25s ease, filter .25s ease;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+}
+
+#ice::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    opacity: .72;
+    background:
+        linear-gradient(118deg, transparent 8%, #ffffff75 23%, transparent 34%),
+        linear-gradient(25deg, transparent 58%, #ffffff45 69%, transparent 78%);
+    mix-blend-mode: screen;
+}
+
+#ice > span,
+#ice > div {
+    position: relative;
+    z-index: 1;
+}
+
+#ice.crack1::after,
+#ice.crack2::after,
+#ice.crack3::after,
+#ice.crack4::after {
+    z-index: 2;
+    opacity: 1;
+    filter: drop-shadow(0 0 2px #ffffff) drop-shadow(0 0 5px #c9f5ff);
+    transition: opacity .18s ease;
+}
+
+#ice.crack1::after {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 190 210'%3E%3Cg fill='none' stroke='%23ffffff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M96 2 L91 31 L101 49 L91 68 L104 84 L94 105 L105 126 L94 151 L101 177 L94 209'/%3E%3Cpath d='M91 68 L73 58 L60 40 M104 84 L123 71 L137 52'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+#ice.crack2::after {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 190 210'%3E%3Cg fill='none' stroke='%23ffffff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M96 0 L91 31 L101 49 L91 68 L104 84 L94 105 L105 126 L94 151 L101 177 L94 210'/%3E%3Cpath d='M91 68 L73 58 L60 40 L42 29 M73 58 L52 67 L30 59 M104 84 L123 71 L137 52 L156 39 M123 71 L146 82 L166 76 M94 105 L72 119 L60 140 L39 151 M105 126 L127 137 L139 158 L160 171'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+#ice.crack3::after {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 190 210'%3E%3Cg fill='none' stroke='%23ffffff' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M96 0 L91 31 L101 49 L91 68 L104 84 L94 105 L105 126 L94 151 L101 177 L94 210'/%3E%3Cpath d='M91 68 L73 58 L60 40 L42 29 M73 58 L52 67 L30 59 M60 40 L57 18 M104 84 L123 71 L137 52 L156 39 M123 71 L146 82 L166 76 M137 52 L143 29 M94 105 L72 119 L60 140 L39 151 M72 119 L48 111 L28 119 M105 126 L127 137 L139 158 L160 171 M127 137 L150 128 L169 137 M101 177 L82 188 L67 205'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+#ice.crack4::after {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 190 210'%3E%3Cg fill='none' stroke='%23ffffff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M96 0 L91 31 L101 49 L91 68 L104 84 L94 105 L105 126 L94 151 L101 177 L94 210'/%3E%3Cpath d='M91 68 L73 58 L60 40 L42 29 M73 58 L52 67 L30 59 M60 40 L57 18 M104 84 L123 71 L137 52 L156 39 M123 71 L146 82 L166 76 M137 52 L143 29 M94 105 L72 119 L60 140 L39 151 M72 119 L48 111 L28 119 M105 126 L127 137 L139 158 L160 171 M127 137 L150 128 L169 137 M101 177 L82 188 L67 205 M91 31 L73 18 L60 4 M101 49 L122 34 L132 14'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+#ice.crack1 .ice-symbol { transform: rotate(-5deg) scale(.97); }
+#ice.crack2 .ice-symbol { transform: rotate(5deg) scale(.93); }
+#ice.crack3 .ice-symbol { transform: rotate(-8deg) scale(.88); opacity: .88; }
+#ice.crack4 .ice-symbol { transform: rotate(8deg) scale(.82); opacity: .78; }
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0) rotate(0); }
+    20% { transform: translateX(-5px) rotate(-1.2deg); }
+    45% { transform: translateX(4px) rotate(1deg); }
+    70% { transform: translateX(-3px) rotate(-.6deg); }
+}
+
+@keyframes shatter {
+    0% { transform: scale(1) rotate(0); opacity: 1; filter: blur(0); }
+    25% { transform: scale(1.04) rotate(-2deg); opacity: .95; }
+    100% { transform: scale(1.45) rotate(9deg); opacity: 0; filter: blur(7px); }
+}
+
+.ice-shard {
+    position: fixed;
+    z-index: 22;
+    width: var(--shard-size, 13px);
+    height: calc(var(--shard-size, 13px) * 1.45);
+    left: 0;
+    top: 0;
+    pointer-events: none;
+    background: linear-gradient(135deg, #ffffffed, #9fe9ff9c 65%, #ffffff50);
+    border: 1px solid #ffffffc9;
+    clip-path: polygon(50% 0, 100% 38%, 69% 100%, 10% 76%, 0 29%);
+    box-shadow: 0 0 12px #c9f6ff;
+    animation: shardBurst var(--shard-duration, .8s) cubic-bezier(.16,.65,.3,1) forwards;
+}
+
+@keyframes shardBurst {
+    0% { transform: translate(-50%, -50%) scale(.25) rotate(0); opacity: 0; }
+    12% { opacity: .95; }
+    100% {
+        transform: translate(calc(-50% + var(--shard-x)), calc(-50% + var(--shard-y))) scale(.12) rotate(var(--shard-turn));
+        opacity: 0;
+    }
+}
+
+.container::before {
+    content: "";
+    position: absolute;
+    width: min(75vw, 620px);
+    height: min(75vw, 620px);
+    border-radius: 50%;
+    background: radial-gradient(circle, #bceeff20, transparent 68%);
+    opacity: 0;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.container.revealed::before {
+    animation: revealGlow 2.2s ease-out forwards;
+}
+
+.container.revealed .character {
+    animation: characterReveal 1s cubic-bezier(.2,.8,.25,1) both, float 3s 1s ease-in-out infinite;
+}
+
+@keyframes revealGlow {
+    0% { opacity: 0; transform: scale(.55); }
+    35% { opacity: 1; transform: scale(1.12); }
+    100% { opacity: .55; transform: scale(1); }
+}
+
+@keyframes characterReveal {
+    0% { transform: translateY(25px) scale(.55); opacity: 0; }
+    70% { transform: translateY(-5px) scale(1.08); opacity: 1; }
+    100% { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+.reveal-flash {
+    position: fixed;
+    inset: 0;
+    z-index: 6;
+    pointer-events: none;
+    background: radial-gradient(circle at 50% 50%, #e7fbff82, #c1efff20 35%, transparent 68%);
+    animation: revealFlash .9s ease-out forwards;
+}
+
+@keyframes revealFlash {
+    0% { opacity: 0; }
+    22% { opacity: .9; }
+    100% { opacity: 0; }
+}
+
+.reveal-spark {
+    position: fixed;
+    z-index: 7;
+    left: var(--spark-left);
+    top: var(--spark-top);
+    color: #f4fdff;
+    font-size: var(--spark-size, 15px);
+    line-height: 1;
+    pointer-events: none;
+    text-shadow: 0 0 12px #d8f8ff;
+    animation: sparkBurst var(--spark-duration, 1.25s) ease-out forwards;
+}
+
+@keyframes sparkBurst {
+    0% { transform: translate(-50%, -50%) scale(.2) rotate(0); opacity: 0; }
+    18% { opacity: 1; }
+    100% {
+        transform: translate(calc(-50% + var(--spark-x)), calc(-50% + var(--spark-y))) scale(.15) rotate(130deg);
+        opacity: 0;
+    }
+}
+
+#message.scene-enter {
+    animation: sceneEnter .7s cubic-bezier(.2,.75,.3,1) both;
+}
+
+#sub.scene-enter {
+    animation: sceneEnter .85s .08s cubic-bezier(.2,.75,.3,1) both;
+}
+
+@keyframes sceneEnter {
+    from { transform: translateY(12px); filter: blur(5px); }
+    to { transform: translateY(0); filter: blur(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .snow, .character, .decoration, .bulb, .heart,
+    .ice-shard, .reveal-spark, .reveal-flash {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NHẠC NỀN -->
+<audio id="music" src="./christmas.mp3" preload="auto" autoplay loop muted></audio>
+
+<!-- MÀN PHÁ BĂNG -->
+<div id="intro">
+
+    <div class="intro-title">A little Christmas gift 🎁</div>
+
+    <div class="intro-sub">
+        Có vẻ món quà này bị đóng băng mất rồi...
+    </div>
+
+    <button id="ice" onclick="breakIce()">
+        <span class="ice-symbol">❄️</span>
+        <div class="ice-text">TAP TO BREAK</div>
+    </button>
+
+    <div id="counter">0 / 5 lần chạm</div>
+    <div id="hint">Chạm vào khối băng để mở quà nhé!</div>
+
+</div>
+
+<!-- ĐÈN -->
+<div class="lights">
+    <div class="bulb"></div>
+    <div class="bulb"></div>
+    <div class="bulb"></div>
+    <div class="bulb"></div>
+    <div class="bulb"></div>
+    <div class="bulb"></div>
+    <div class="bulb"></div>
+    <div class="bulb"></div>
+    <div class="bulb"></div>
+    <div class="bulb"></div>
+</div>
+
+<div class="moon">🌙</div>
+<div class="decoration tree">🎄</div>
+<div class="decoration gift">🎁</div>
+
+<!-- TRANG CHÍNH -->
+<div class="container">
+
+    <div class="character">
+        <div class="face">
+            <div class="hat">🎅</div>
+            <div class="eye"></div>
+            <div class="eye"></div>
+            <div class="mouth"></div>
+        </div>
+    </div>
+
+    <div id="message"></div>
+    <div id="sub"></div>
+    <div id="signature">@ca_biet_nois</div>
+
+</div>
+
+<script>
+
+// TUYẾT RƠI NHẸ, CÓ ĐỘ LỆCH VÀ TỐC ĐỘ KHÁC NHAU
+for (let i = 0; i < 52; i++) {
+    const snow = document.createElement("div");
+    const isFlake = Math.random() > 0.35;
+
+    snow.className = "snow";
+    snow.textContent = isFlake ? "❄" : "•";
+    snow.style.left = Math.random() * 100 + "vw";
+    snow.style.fontSize = (isFlake ? 7 + Math.random() * 10 : 3 + Math.random() * 5) + "px";
+    snow.style.setProperty("--flake-duration", (9 + Math.random() * 10) + "s");
+    snow.style.setProperty("--flake-delay", (-Math.random() * 16) + "s");
+    snow.style.setProperty("--flake-drift", (-85 + Math.random() * 170) + "px");
+    snow.style.setProperty("--flake-spin", (120 + Math.random() * 360) + "deg");
+    snow.style.setProperty("--flake-opacity", (0.25 + Math.random() * 0.55).toFixed(2));
+    snow.style.setProperty("--flake-blur", (Math.random() * 0.6).toFixed(1) + "px");
+
+    document.body.appendChild(snow);
+}
+
+// PHÁ BĂNG
+let hits = 0;
+const totalHits = 5;
+
+const ice = document.getElementById("ice");
+const counter = document.getElementById("counter");
+const hint = document.getElementById("hint");
+const intro = document.getElementById("intro");
+const music = document.getElementById("music");
+
+// ÂM THANH PHÁ BĂNG (tạo bằng Web Audio, không cần file)
+let audioCtx = null;
+
+function getCtx() {
+    if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return null;
+        audioCtx = new AC();
+    }
+    if (audioCtx.state === "suspended") audioCtx.resume();
+    return audioCtx;
+}
+
+function noiseBurst(ctx, start, duration, freq, q, gainValue) {
+    const len = Math.floor(ctx.sampleRate * duration);
+    const buffer = ctx.createBuffer(1, len, ctx.sampleRate);
+    const data = buffer.getChannelData(0);
+    for (let i = 0; i < len; i++) {
+        data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3);
+    }
+    const src = ctx.createBufferSource();
+    src.buffer = buffer;
+
+    const filter = ctx.createBiquadFilter();
+    filter.type = "bandpass";
+    filter.frequency.value = freq;
+    filter.Q.value = q;
+
+    const gain = ctx.createGain();
+    gain.gain.setValueAtTime(gainValue, start);
+    gain.gain.exponentialRampToValueAtTime(0.001, start + duration);
+
+    src.connect(filter).connect(gain).connect(ctx.destination);
+    src.start(start);
+}
+
+function tinkle(ctx, start, freq, gainValue) {
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(freq, start);
+    gain.gain.setValueAtTime(gainValue, start);
+    gain.gain.exponentialRampToValueAtTime(0.001, start + 0.35);
+    osc.connect(gain).connect(ctx.destination);
+    osc.start(start);
+    osc.stop(start + 0.4);
+}
+
+// ÂM THANH NỨT BĂNG: mỗi lần chạm có độ sắc và độ dày tăng dần
+function playCrack(level) {
+    const ctx = getCtx();
+    if (!ctx) return;
+
+    const t = ctx.currentTime;
+    const strength = 0.24 + level * 0.055;
+
+    noiseBurst(ctx, t, 0.09 + level * 0.012, 1900 + level * 620, 1.8, strength);
+    noiseBurst(ctx, t + 0.018, 0.055, 4300 + level * 240, 3.2, strength * 0.55);
+    noiseBurst(ctx, t + 0.045, 0.045, 6200, 4.5, strength * 0.22);
+    tinkle(ctx, t + 0.025, 1450 + level * 260, 0.025 + level * 0.006);
+}
+
+// ÂM THANH VỠ TAN: tiếng rạn lớn và nhiều mảnh băng nhỏ rơi
+function playShatter() {
+    const ctx = getCtx();
+    if (!ctx) return;
+
+    const t = ctx.currentTime;
+    noiseBurst(ctx, t, 0.38, 1450, 0.9, 0.58);
+    noiseBurst(ctx, t + 0.025, 0.28, 3900, 1.4, 0.42);
+    noiseBurst(ctx, t + 0.075, 0.2, 6100, 2.8, 0.22);
+
+    for (let i = 0; i < 15; i++) {
+        const d = 0.045 + Math.random() * 0.42;
+        noiseBurst(ctx, t + d, 0.045 + Math.random() * 0.035, 2600 + Math.random() * 4400, 3.8, 0.12);
+        tinkle(ctx, t + d, 1600 + Math.random() * 2800, 0.025 + Math.random() * 0.025);
+    }
+}
+
+// GIAI ĐIỆU NHẸ SAU KHI BÀI HÁT KẾT THÚC (hộp nhạc, phát 1 lần)
+function musicBoxNote(ctx, out, start, freq, dur, vol) {
+    [1, 2, 3].forEach((h, i) => {
+        const osc = ctx.createOscillator();
+        const g = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.value = freq * h;
+        const v = vol * [1, 0.25, 0.08][i];
+        g.gain.setValueAtTime(0.0001, start);
+        g.gain.linearRampToValueAtTime(v, start + 0.01);
+        g.gain.exponentialRampToValueAtTime(0.0001, start + dur * 2.2);
+        osc.connect(g).connect(out);
+        osc.start(start);
+        osc.stop(start + dur * 2.3);
+    });
+}
+
+function playSoftMelody() {
+    const ctx = getCtx();
+    if (!ctx) return;
+
+    const out = ctx.createGain();
+    out.gain.value = 0.5;
+    // Tiếng vang nhẹ
+    const delay = ctx.createDelay();
+    delay.delayTime.value = 0.32;
+    const fb = ctx.createGain();
+    fb.gain.value = 0.28;
+    out.connect(ctx.destination);
+    out.connect(delay);
+    delay.connect(fb).connect(delay);
+    delay.connect(ctx.destination);
+
+    const N = { G3:196, C4:261.63, D4:293.66, E4:329.63, F4:349.23, G4:392, A4:440, B4:493.88, C5:523.25, D5:587.33, E5:659.25, G5:783.99 };
+    const beat = 0.5;
+    const melody = [
+        ["E5",1],["D5",1],["C5",1],["G4",2],["E4",1],
+        ["F4",1],["A4",1],["C5",1],["B4",3],
+        ["C5",1],["B4",1],["A4",1],["G4",2],["E4",1],
+        ["F4",1],["E4",1],["D4",1],["C4",3],
+        ["E4",1],["G4",1],["C5",1],["E5",2],["D5",1],
+        ["C5",1],["A4",1],["F4",1],["G4",3],
+        ["E5",1],["D5",1],["C5",1],["A4",1],["B4",1],["G4",1],
+        ["C5",6]
+    ];
+    const bass = ["C4","F4","C4","G3","C4","F4","G3","C4"];
+
+    let t = ctx.currentTime + 0.2;
+    melody.forEach(([n, d]) => {
+        musicBoxNote(ctx, out, t, N[n], d * beat, 0.22);
+        t += d * beat;
+    });
+
+    let bt = ctx.currentTime + 0.2;
+    bass.forEach(n => {
+        musicBoxNote(ctx, out, bt, N[n] / 2, beat * 3, 0.12);
+        bt += beat * 6;
+    });
+}
+
+music.addEventListener("ended", () => {
+    setTimeout(playSoftMelody, 800);
+});
+
+// Khuếch đại nhạc nền qua Web Audio để nghe to hơn mức tối đa của thẻ <audio>
+let musicBoost = null;
+function boostMusic() {
+    if (musicBoost) return;
+    const ctx = getCtx();
+    if (!ctx || !ctx.createMediaElementSource) return;
+    try {
+        const src = ctx.createMediaElementSource(music);
+        musicBoost = ctx.createGain();
+        musicBoost.gain.value = 2.2; // to hơn khoảng 2 lần
+        const limiter = ctx.createDynamicsCompressor(); // chống rè khi khuếch đại
+        limiter.threshold.value = -3;
+        limiter.knee.value = 0;
+        limiter.ratio.value = 20;
+        limiter.attack.value = 0.003;
+        limiter.release.value = 0.25;
+        src.connect(musicBoost).connect(limiter).connect(ctx.destination);
+    } catch (e) {
+        musicBoost = null;
+    }
+}
+
+function startMusic() {
+    boostMusic();
+    music.volume = 1;
+    music.playbackRate = 1.0; // tốc độ bình thường
+    music.muted = false;
+    const p = music.play();
+    if (p && p.catch) {
+        p.catch(() => {
+            music.muted = true;
+            hint.textContent = "Chạm vào màn hình để bật nhạc nhé 🎵";
+        });
+    }
+}
+
+function unlockMusic() {
+    boostMusic();
+    getCtx();
+    music.muted = false;
+    music.volume = 1;
+    music.play().catch(() => {});
+}
+
+// Phát ngay khi mở trang ở chế độ tắt tiếng để vượt giới hạn autoplay.
+// Khi người dùng chạm hoặc nhấn phím lần đầu, nhạc sẽ tự bật tiếng.
+window.addEventListener("DOMContentLoaded", () => {
+    music.playbackRate = 1.0;
+    music.muted = true;
+    music.play().catch(() => {});
+
+    document.addEventListener("pointerdown", unlockMusic, { once: true });
+    document.addEventListener("keydown", unlockMusic, { once: true });
+});
+
+function createIceShards() {
+    const rect = ice.getBoundingClientRect();
+    const centerX = rect.left + rect.width / 2;
+    const centerY = rect.top + rect.height / 2;
+
+    for (let i = 0; i < 24; i++) {
+        const shard = document.createElement("span");
+        const angle = Math.random() * Math.PI * 2;
+        const distance = 65 + Math.random() * 155;
+
+        shard.className = "ice-shard";
+        shard.style.left = centerX + "px";
+        shard.style.top = centerY + "px";
+        shard.style.setProperty("--shard-x", (Math.cos(angle) * distance) + "px");
+        shard.style.setProperty("--shard-y", (Math.sin(angle) * distance) + "px");
+        shard.style.setProperty("--shard-turn", (-260 + Math.random() * 520) + "deg");
+        shard.style.setProperty("--shard-size", (5 + Math.random() * 13) + "px");
+        shard.style.setProperty("--shard-duration", (0.55 + Math.random() * 0.45) + "s");
+
+        document.body.appendChild(shard);
+        setTimeout(() => shard.remove(), 1100);
+    }
+}
+
+function createRevealBurst() {
+    const container = document.querySelector(".container");
+    container.classList.add("revealed");
+
+    const flash = document.createElement("div");
+    flash.className = "reveal-flash";
+    document.body.appendChild(flash);
+    setTimeout(() => flash.remove(), 1000);
+
+    const symbols = ["✦", "✧", "❄", "·"];
+    for (let i = 0; i < 30; i++) {
+        const spark = document.createElement("span");
+        spark.className = "reveal-spark";
+        spark.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+        spark.style.setProperty("--spark-left", (42 + Math.random() * 16) + "vw");
+        spark.style.setProperty("--spark-top", (42 + Math.random() * 16) + "vh");
+        spark.style.setProperty("--spark-x", (-190 + Math.random() * 380) + "px");
+        spark.style.setProperty("--spark-y", (-170 + Math.random() * 340) + "px");
+        spark.style.setProperty("--spark-size", (8 + Math.random() * 15) + "px");
+        spark.style.setProperty("--spark-duration", (0.9 + Math.random() * 0.7) + "s");
+        document.body.appendChild(spark);
+        setTimeout(() => spark.remove(), 1800);
+    }
+}
+
+let lastTapTime = 0;
+
+function breakIce() {
+    const now = Date.now();
+    if (hits >= totalHits || now - lastTapTime < 230) return;
+    lastTapTime = now;
+
+    hits++;
+
+    // Âm thanh được gọi ngay trong thao tác chạm để tránh trình duyệt chặn.
+    if (hits < totalHits) {
+        playCrack(hits);
+    } else {
+        playShatter();
+        startMusic();
+        ice.disabled = true;
+        createIceShards();
+    }
+
+    ice.classList.remove("shake");
+    void ice.offsetWidth;
+    ice.classList.add("shake");
+
+    ice.classList.remove("crack1", "crack2", "crack3", "crack4");
+    if (hits < totalHits) {
+        ice.classList.add("crack" + hits);
+    }
+
+    counter.textContent = hits + " / 5 lần chạm";
+
+    const hints = [
+        "Hình như có vết nứt rồi! ❄️",
+        "Vết nứt lan rộng hơn rồi...",
+        "Sắp vỡ rồi, cố lên!",
+        "Chỉ còn một lần nữa thôi! 🎁"
+    ];
+
+    if (hits < totalHits) {
+        hint.textContent = hints[hits - 1];
+    }
+
+    if (hits === totalHits) {
+        hint.textContent = "Món quà đã được mở! ❤️";
+        ice.classList.add("broken");
+
+        setTimeout(() => {
+            intro.classList.add("hide");
+            createRevealBurst();
+            setTimeout(showScene, 450);
+        }, 620);
+    }
+}
+// NỘI DUNG GIÁNG SINH
+const scenes = [
+    {
+        text: "Cậu ơi... 🎄",
+        sub: "Có một món quà nhỏ dành cho cậu đây!"
+    },
+    {
+        text: "MERRY CHRISTMAS! 🎅",
+        sub: "Một mùa Giáng Sinh nữa lại đến rồi."
+    },
+    {
+        text: "Nghe nói Giáng Sinh là mùa của những điều ước...",
+        sub: "Vậy cậu đã ước được điều gì chưa?"
+    },
+    {
+        text: "Còn tớ thì chẳng cần ước gì nhiều.",
+        sub: "Vì tớ chỉ mong những người tớ quý mến luôn vui vẻ và hạnh phúc."
+    },
+    {
+        text: "Mà này... ❤️",
+        sub: "Cậu có biết điểm giống nhau giữa cậu và đèn Giáng Sinh không?"
+    },
+    {
+        text: "Cả hai đều khiến mùa đông trở nên ấm áp hơn. ☃️",
+        sub: "Nghe hơi sến, nhưng tớ nói thật đấy!"
+    },
+    {
+        text: "Chúc cậu một mùa Giáng Sinh thật vui vẻ!",
+        sub: "Luôn xinh xắn, hạnh phúc, gặp nhiều may mắn và nhận được thật nhiều yêu thương nhé!"
+    },
+    {
+        text: "Mong rằng mùa đông năm nay sẽ dịu dàng với cậu.",
+        sub: "Và mong rằng cậu sẽ luôn có lý do để mỉm cười. ❤️"
+    },
+    {
+        text: "MERRY CHRISTMAS! 🎄",
+        sub: "Một mùa đông ấm áp và thật nhiều niềm vui nhé!"
+    }
+];
+
+const message = document.getElementById("message");
+const sub = document.getElementById("sub");
+const signature = document.getElementById("signature");
+
+let index = 0;
+
+function showScene() {
+
+    if (index >= scenes.length) {
+        signature.style.opacity = 1;
+        createHearts();
+        return;
+    }
+
+    message.style.opacity = 0;
+    sub.style.opacity = 0;
+
+    setTimeout(() => {
+
+        message.textContent = scenes[index].text;
+        sub.textContent = scenes[index].sub;
+
+        message.classList.remove("scene-enter");
+        sub.classList.remove("scene-enter");
+        void message.offsetWidth;
+        message.classList.add("scene-enter");
+        sub.classList.add("scene-enter");
+
+        message.style.opacity = 1;
+        sub.style.opacity = 1;
+
+        index++;
+
+        setTimeout(showScene, 4300);
+
+    }, 800);
+}
+
+// TRÁI TIM BAY
+function createHearts() {
+
+    setInterval(() => {
+
+        const heart = document.createElement("div");
+
+        heart.className = "heart";
+        heart.textContent = ["❤️", "💗", "💖", "❄️"][
+            Math.floor(Math.random() * 4)
+        ];
+
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.bottom = "0px";
+
+        document.body.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 5000);
+
+    }, 500);
+}
+
+</script>
+
+</body>
+</html>
